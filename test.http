@@ -4,6 +4,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    "name":"Alieffff xyz",
-    "email":"aliefqwert1@gmail.com"
+    "name":"Joko 1",
+    "email":"aliefqwerty1@gmail.com",
+    "phone":"1234567890"
 }
