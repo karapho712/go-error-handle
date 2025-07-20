@@ -1,0 +1,9 @@
+# CREATE USER
+POST http://localhost:3099/users
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name":"Alieffff xyz",
+    "email":"aliefqwert1@gmail.com"
+}
