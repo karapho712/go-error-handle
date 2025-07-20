@@ -1,0 +1,48 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/tmp/
+bin/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+
+# Dependency directories (if using vendoring)
+vendor/
+
+# Go module files (optional, if you regenerate them)
+# go.sum
+
+# Air (live reload) tmp files
+.air
+.air.toml
+.air.*.conf
+tmp/
+
+# Environment files
+.env
+.env.*
+
+# Node modules (if frontend is in same repo)
+node_modules/
+
+# Coverage & test
+coverage.out
+
+# Git itself
+.git/
