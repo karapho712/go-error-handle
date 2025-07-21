@@ -1,6 +1,7 @@
 package main
 
 import (
+	"golang-error-handle/common"
 	"golang-error-handle/config"
 	"golang-error-handle/handler"
 
@@ -9,6 +10,7 @@ import (
 
 func main() {
 	app := fiber.New()
+	common.InitValidator()
 
 	// Connect to mongodb
 	config.ConnectMongo()
