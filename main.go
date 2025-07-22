@@ -16,6 +16,7 @@ func main() {
 	config.ConnectMongo()
 
 	// Routes
+	app.Get("/users", handler.GetUsers)
 	app.Post("/users", handler.CreateUser)
 
 	// Start server
