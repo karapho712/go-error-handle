@@ -18,6 +18,7 @@ func main() {
 	// Routes
 	app.Get("/users", handler.GetUsers)
 	app.Post("/users", handler.CreateUser)
+	app.Patch("/users/:id", handler.UpdateUser)
 
 	// Start server
 	app.Listen(":3099")

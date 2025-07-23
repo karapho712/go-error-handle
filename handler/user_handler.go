@@ -118,3 +118,54 @@ func CreateUser(c *fiber.Ctx) error {
 		"data":    user,
 	})
 }
+
+func UpdateUser(c *fiber.Ctx) error {
+	id := c.Params("id")
+	if id == "" {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"status":  "failed",
+			"message": "user Id is required",
+		})
+	}
+
+	var req dto.UpdateUserRequest
+	if err := c.BodyParser(&req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"status":  "failed",
+			"message": "invalid request body",
+		})
+	}
+
+	// input validation
+	if validationErrors, err := common.ValidateRequest(req); err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"status":  "failed",
+			"message": "Validation failed",
+			"errors":  validationErrors,
+		})
+	}
+
+	user := helper.MapUpdateUserRequestToUser(req)
+
+	collection := config.GetCollection("users")
+	filter := bson.M{"_id": id}
+	updateData := bson.M{"$set": user}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	_, errUpdate := collection.UpdateOne(ctx, filter, updateData)
+	if errUpdate != nil {
+		log.Printf("collection.UpdateOne :%v", errUpdate)
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"status":  "failed",
+			"message": "Failed to update user",
+		})
+	}
+
+	return c.Status(fiber.StatusOK).JSON(fiber.Map{
+		"status":  "success",
+		"message": "User updated successfully",
+		"data":    user,
+	})
+}

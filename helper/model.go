@@ -18,3 +18,12 @@ func MapCreateRequestToUser(req dto.CreateUserRequest) models.User {
 		UpdatedAt: time.Now(),
 	}
 }
+
+func MapUpdateUserRequestToUser(req dto.UpdateUserRequest) models.User {
+	return models.User{
+		Name:      req.Name,
+		Email:     req.Email,
+		Phone:     req.Phone,
+		UpdatedAt: time.Now(),
+	}
+}

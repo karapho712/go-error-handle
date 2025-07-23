@@ -2,6 +2,7 @@
 POST http://localhost:3099/users
 Accept: application/json
 Content-Type: application/json
+
 {
     "name":"Jo",
     "email":"aliefqwertydua",
@@ -12,3 +13,16 @@ Content-Type: application/json
 GET http://localhost:3099/users
 Accept: application/json
 Content-Type: application/json
+
+### UPDATE USER
+@updateUserId = 687ed3486c27b8fe0b2004fb
+PATCH http://localhost:3099/users/{{updateUserId}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name":"Aliefff baruu",
+    "email":"aliefqwertydua@gmail.com",
+    "phone":"120231311111"
+}
+
