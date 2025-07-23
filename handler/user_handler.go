@@ -77,6 +77,37 @@ func GetUsers(c *fiber.Ctx) error {
 
 }
 
+func GetUser(c *fiber.Ctx) error {
+	id := c.Params("id")
+	if id == "" {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"status":  "failed",
+			"message": "user Id is required",
+		})
+	}
+
+	var user models.User
+	filter := bson.M{"_id": id}
+	collection := config.GetCollection("users")
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	errFindOne := collection.FindOne(ctx, filter).Decode(&user)
+	if errFindOne != nil {
+		return c.Status(fiber.StatusNotFound).JSON(fiber.Map{
+			"status":  "failed",
+			"message": "User not found",
+		})
+	}
+
+	return c.Status(fiber.StatusOK).JSON(fiber.Map{
+		"status":  "success",
+		"message": "Successfully",
+		"data":    user,
+	})
+}
+
 func CreateUser(c *fiber.Ctx) error {
 	var req dto.CreateUserRequest
 
@@ -163,9 +194,5 @@ func UpdateUser(c *fiber.Ctx) error {
 		})
 	}
 
-	return c.Status(fiber.StatusOK).JSON(fiber.Map{
-		"status":  "success",
-		"message": "User updated successfully",
-		"data":    user,
-	})
+	return GetUser(c)
 }

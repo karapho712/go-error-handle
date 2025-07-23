@@ -17,6 +17,7 @@ func main() {
 
 	// Routes
 	app.Get("/users", handler.GetUsers)
+	app.Get("/users/:id", handler.GetUser)
 	app.Post("/users", handler.CreateUser)
 	app.Patch("/users/:id", handler.UpdateUser)
 

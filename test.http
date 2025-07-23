@@ -26,3 +26,8 @@ Content-Type: application/json
     "phone":"120231311111"
 }
 
+### Get USER
+@getUserId = 687ed3486c27b8fe0b2004fb
+GET  http://localhost:3099/users/{{getUserId}}
+Accept: application/json
+Content-Type: application/json
