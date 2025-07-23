@@ -20,6 +20,7 @@ func main() {
 	app.Get("/users/:id", handler.GetUser)
 	app.Post("/users", handler.CreateUser)
 	app.Patch("/users/:id", handler.UpdateUser)
+	app.Delete("/users/:id", handler.DeleteUser)
 
 	// Start server
 	app.Listen(":3099")
