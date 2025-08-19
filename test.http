@@ -4,9 +4,9 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    "name":"Jo",
-    "email":"aliefqwertydua",
-    "phone":"12"
+    //"name":"John cena",
+    //"email":"aliefqwertydua@gmail.com",
+    //"phone":"1234567890"
 }
 
 ### GET USERS
