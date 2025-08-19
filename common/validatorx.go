@@ -2,6 +2,7 @@ package common
 
 import (
 	"reflect"
+	"regexp"
 
 	"github.com/go-playground/validator/v10"
 )
@@ -11,6 +12,8 @@ var Validator *validator.Validate
 func InitValidator() {
 
 	Validator = validator.New()
+
+	Validator.RegisterValidation("alphaspace", alphaSpace)
 
 	// use tag json as return field on response api
 	Validator.RegisterTagNameFunc(func(fld reflect.StructField) string {
@@ -51,7 +54,15 @@ func ValidationErrorMessage(fe validator.FieldError) string {
 		return fe.Field() + " must be at most " + fe.Param() + " characters"
 	case "numeric":
 		return fe.Field() + " must contain only digits"
+	case "alphaspace":
+		return fe.Field() + " must contain only alphabet"
 	default:
-		return fe.Field() + "is invalid"
+		return fe.Field() + " is invalid"
 	}
+}
+
+func alphaSpace(fl validator.FieldLevel) bool {
+	value := fl.Field().String()
+	re := regexp.MustCompile(`^[A-Za-z\s]+$`)
+	return re.MatchString(value)
 }
