@@ -3,6 +3,7 @@ package helper
 import (
 	"golang-error-handle/models"
 	"golang-error-handle/models/dto"
+	"strings"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -11,7 +12,7 @@ import (
 func MapCreateRequestToUser(req dto.CreateUserRequest) models.User {
 	return models.User{
 		ID:        primitive.NewObjectID().Hex(),
-		Name:      req.Name,
+		Name:      strings.TrimSpace(req.Name),
 		Email:     req.Email,
 		Phone:     req.Phone,
 		CreatedAt: time.Now(),
@@ -21,7 +22,7 @@ func MapCreateRequestToUser(req dto.CreateUserRequest) models.User {
 
 func MapUpdateUserRequestToUser(req dto.UpdateUserRequest) models.User {
 	return models.User{
-		Name:      req.Name,
+		Name:      strings.TrimSpace(req.Name),
 		Email:     req.Email,
 		Phone:     req.Phone,
 		UpdatedAt: time.Now(),

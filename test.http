@@ -4,9 +4,9 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    //"name":"John cena",
-    //"email":"aliefqwertydua@gmail.com",
-    //"phone":"1234567890"
+    "name":"    John Xena    ",
+    "email":"aliefqwertydua@gmail.com",
+    "phone":"1234567890"
 }
 
 ### GET USERS
@@ -15,13 +15,13 @@ Accept: application/json
 Content-Type: application/json
 
 ### UPDATE USER
-@updateUserId = 687ed3486c27b8fe0b2004fb
+@updateUserId = 68a9b8eb0b73eea5b6b018c9
 PATCH http://localhost:3099/users/{{updateUserId}}
 Accept: application/json
 Content-Type: application/json
 
 {
-    "name":"Aliefff baruu",
+    "name":"     John Xena Mabayuki    ",
     "email":"aliefqwertydua@gmail.com",
     "phone":"120231311111"
 }
