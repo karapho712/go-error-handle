@@ -9,12 +9,6 @@ import (
 
 var Validator *validator.Validate
 
-func alphaSpace(fl validator.FieldLevel) bool {
-	value := fl.Field().String()
-	re := regexp.MustCompile(`^[A-Za-z\s]+$`)
-	return re.MatchString(value)
-}
-
 func InitValidator() {
 
 	Validator = validator.New()
@@ -63,6 +57,12 @@ func ValidationErrorMessage(fe validator.FieldError) string {
 	case "alphaSpace":
 		return fe.Field() + " must contain only alphabet"
 	default:
-		return fe.Field() + "is invalid"
+		return fe.Field() + " is invalid"
 	}
+}
+
+func alphaSpace(fl validator.FieldLevel) bool {
+	value := fl.Field().String()
+	re := regexp.MustCompile(`^[A-Za-z\s]+$`)
+	return re.MatchString(value)
 }

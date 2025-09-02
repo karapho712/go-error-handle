@@ -70,7 +70,7 @@ func GetUsers(c *fiber.Ctx) error {
 			"page":        page,
 			"limit":       limit,
 			"total":       total,
-			"total_pages": (total - int64(limit) - 1) / int64(limit),
+			"total_pages": (total + int64(limit) - 1) / int64(limit),
 			"users":       users,
 		},
 	})

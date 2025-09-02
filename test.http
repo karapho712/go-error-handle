@@ -10,7 +10,7 @@ Content-Type: application/json
 }
 
 ### GET USERS
-GET http://localhost:3099/users
+GET http://localhost:3099/users?limit=10&page=1
 Accept: application/json
 Content-Type: application/json
 
